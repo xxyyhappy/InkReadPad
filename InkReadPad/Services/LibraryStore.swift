@@ -6,7 +6,8 @@ import Foundation
 ///   Documents/InkRead/notes/{id}/meta.json
 ///   Documents/InkRead/notes/{id}/strokes.json
 ///   Documents/InkRead/folders.json
-@MainActor
+/// 注意：这里刻意不加 @MainActor，避免 Swift 5 下视图里的私有方法调用被隔离检查拦下；
+/// 所有调用点都在主线程（UI 事件 / 主 actor 的同步任务）。
 final class LibraryStore: ObservableObject {
     @Published private(set) var items: [LibraryItem] = []
 

@@ -1,6 +1,8 @@
 import SwiftUI
 
 /// 局域网同步面板：填 Windows 端显示的地址和 4 位配对码，点同步。
+/// 标 @MainActor 是因为要构造 MainActor 隔离的 SyncClient，并直接改 @State。
+@MainActor
 struct SyncView: View {
     @ObservedObject var store: LibraryStore
     @Environment(\.dismiss) private var dismiss
