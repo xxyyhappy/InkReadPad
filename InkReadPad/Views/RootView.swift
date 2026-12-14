@@ -23,7 +23,7 @@ struct RootView: View {
     @ViewBuilder
     private var detail: some View {
         if let item = selectedItem {
-            switch item.Type {
+            switch item.itemType {
             case .Book:
                 ReaderView(store: store, item: item)
                     .id(item.Id)

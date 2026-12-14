@@ -15,7 +15,7 @@ struct SidebarView: View {
     @State private var errorMessage: String?
 
     private var parentId: String? {
-        guard let selectedId, store.item(id: selectedId)?.Type == .Folder else { return nil }
+        guard let selectedId, store.item(id: selectedId)?.itemType == .Folder else { return nil }
         return selectedId
     }
 
@@ -219,8 +219,8 @@ struct SidebarView: View {
     @ViewBuilder
     private func row(for item: LibraryItem, depth: Int) -> some View {
         HStack(spacing: 7) {
-            Image(systemName: icon(for: item.Type))
-                .foregroundColor(tint(for: item.Type))
+            Image(systemName: icon(for: item.itemType))
+                .foregroundColor(tint(for: item.itemType))
                 .font(.system(size: 13))
             Text(item.Name)
                 .lineLimit(1)

@@ -46,10 +46,16 @@ struct LibraryItem: Codable, Identifiable, Equatable {
     var Id: String
     var Name: String
     var ParentId: String?
-    var Type: LibraryItemType
+    /// Swift 不允许成员名为 `Type`，用 CodingKeys 映射回 JSON 的 "Type"，保持与 Windows 端一致
+    var itemType: LibraryItemType
     var ModifiedAt: Date
 
     var id: String { Id }
+
+    enum CodingKeys: String, CodingKey {
+        case Id, Name, ParentId, ModifiedAt
+        case itemType = "Type"
+    }
 
     init(Id: String = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased(),
          Name: String,
@@ -59,7 +65,7 @@ struct LibraryItem: Codable, Identifiable, Equatable {
         self.Id = Id
         self.Name = Name
         self.ParentId = ParentId
-        self.Type = Type
+        self.itemType = Type
         self.ModifiedAt = ModifiedAt
     }
 }

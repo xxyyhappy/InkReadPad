@@ -91,7 +91,7 @@ final class LibraryStore: ObservableObject {
         guard let index = items.firstIndex(where: { $0.Id == id }) else { return }
         items[index].Name = name
         items[index].ModifiedAt = Date()
-        if items[index].Type == .Note, var meta = loadNoteMeta(id) {
+        if items[index].itemType == .Note, var meta = loadNoteMeta(id) {
             meta.Name = name
             saveNoteMeta(meta)
         }
@@ -101,10 +101,10 @@ final class LibraryStore: ObservableObject {
     func delete(id: String) {
         guard let item = item(id: id) else { return }
 
-        if item.Type == .Book {
+        if item.itemType == .Book {
             try? fileManager.removeItem(at: bookURL(id))
             try? fileManager.removeItem(at: annotationURL(id))
-        } else if item.Type == .Note {
+        } else if item.itemType == .Note {
             try? fileManager.removeItem(at: noteDir(id))
         }
 
@@ -214,13 +214,13 @@ final class LibraryStore: ObservableObject {
             let children = items
                 .filter { $0.ParentId == parentId }
                 .sorted {
-                    if $0.Type == .Folder && $1.Type != .Folder { return true }
-                    if $0.Type != .Folder && $1.Type == .Folder { return false }
+                    if $0.itemType == .Folder && $1.itemType != .Folder { return true }
+                    if $0.itemType != .Folder && $1.itemType == .Folder { return false }
                     return $0.Name.localizedStandardCompare($1.Name) == .orderedAscending
                 }
             for child in children {
                 result.append(FlatEntry(item: child, depth: depth))
-                if child.Type == .Folder { walk(parentId: child.Id, depth: depth + 1) }
+                if child.itemType == .Folder { walk(parentId: child.Id, depth: depth + 1) }
             }
         }
 
